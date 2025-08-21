@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoutiquedeKiza</title>
+
+  <style>
+    /* ====== GENERAL ====== */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      background-color: #333;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+      display: flex;
+      justify-content: center;
+      /* pour que le menu se replie sur mobile */
+      flex-wrap: wrap; 
+    }
+
+    nav li {
+      margin: 0 10px;
+    }
+
+    nav li a:hover {
+      color: #28a745;
+    }
+
+    /*--------PRODUITS-----------*/
+    .products {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      background-color: #f8f8f8;
+    }
+
+    .product {
+      background: white;
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .product img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .product button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* ----------FOOTER -----------*/
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    /*-------- MEDIA QUERY MOBILE -- */
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+      }
+
+      nav li {
+        margin: 5px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / MENU -->
+  <header>
+    <h1>BoutiquedeKiza</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#products">Produits</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <section id="products" class="products">
+    <div class="product">
+      <img src="image1.jpg" alt="Parfum">
+      <h3>Parfum</h3>
+      <p>Prix : 200 $</p>
+      <button>Acheter</button>
+    </div>
+     <div class="product">
+      <img src="image2.jpg" alt="Bague">
+      <h3>Bague</h3>
+      <p>Prix : 150 $</p>
+      <button>Acheter</button>
+    </div>
+    <div class="product">
+      <img src="image3 (2).jpg" alt="Montre">
+      <h3>Montre</h3>
+      <p>Prix : 300 $</p>
+      <button>Acheter</button>
+    </div>
+    <div class="product">
+      <img src="image4.jpg" alt="Sac">
+      <h3>Sac</h3>
+      <p>Prix : 200 $</p>
+      <button>Acheter</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 BoutiquedeKiza - Tous droits réservés
+  </footer>
+
+</body>
+</html>
