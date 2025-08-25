@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panier d'achat de KIZA</title>
+  <style>
+    * { box-sizing: border-box }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #f6f7fb; color: #111 }
+    main { max-width: 720px; margin: 40px auto; padding: 0 16px }
+    h1 { text-align: center; margin: 0 0 20px }
+    .cart { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.05); padding: 8px }
+    .item { display: grid; grid-template-columns: 1fr auto auto auto auto; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid #f1f5f9 }
+    .item:last-child { border-bottom: 0 }
+    .name { font-weight: 600 }
+    .unit { opacity: .75 }
+    .qty { display: inline-flex; align-items: center; gap: 8px }
+    .quantity { min-width: 24px; text-align: center; font-weight: 600 }
+    button { cursor: pointer; border: 1px solid #e5e7eb; background: #fff; padding: 6px 10px; border-radius: 10px; font-size: 14px }
+    .icon { border: 0; background: none; font-size: 18px; line-height: 1 }
+    .like { color: #9ca3af }
+    .like.liked { color: #ef4444 }
+    .total-row { display: flex; justify-content: flex-end; gap: 12px; padding: 16px; font-weight: 700; font-size: 18px }
+    .actions { display: contents }
+    @media (max-width: 560px) { .item { grid-template-columns: 1fr auto auto; grid-template-areas: "name qty like" "unit qty delete" } .name { grid-area: name } .unit { grid-area: unit } .qty { grid-area: qty; justify-self: end } .like { grid-area: like; justify-self: end } .delete { grid-area: delete; justify-self: end } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Panier d'achat de KIZA</h1>
+    <section class="cart" id="cart">
+      <div class="item" data-price="12.5">
+        <span class="name">T‑shirt</span>
+        <span class="unit"><span class="price">12.50</span> $</span>
+        <div class="qty">
+          <button class="minus" aria-label="Diminuer">−</button>
+          <span class="quantity" aria-live="polite">1</span>
+          <button class="plus" aria-label="Augmenter">+</button>
+        </div>
+        <button class="icon like" aria-label="Aimer">❤</button>
+        <button class="icon delete" aria-label="Supprimer">🗑</button>
+      </div>
+      <div class="item" data-price="30">
+        <span class="name">Tallon</span>
+        <span class="unit"><span class="price">30.00</span> $</span>
+        <div class="qty">
+          <button class="minus" aria-label="Diminuer">−</button>
+          <span class="quantity" aria-live="polite">2</span>
+          <button class="plus" aria-label="Augmenter">+</button>
+        </div>
+        <button class="icon like" aria-label="Aimer">❤</button>
+        <button class="icon delete" aria-label="Supprimer">🗑</button>
+      </div>
+      <div class="item" data-price="45.99">
+        <span class="name">robe</span>
+        <span class="unit"><span class="price">45.99</span> $</span>
+        <div class="qty">
+          <button class="minus" aria-label="Diminuer">−</button>
+          <span class="quantity" aria-live="polite">1</span>
+          <button class="plus" aria-label="Augmenter">+</button>
+        </div>
+        <button class="icon like" aria-label="Aimer">❤</button>
+        <button class="icon delete" aria-label="Supprimer">🗑</button>
+      </div>
+      <div class="total-row">Total: <span class="total">0.00 $</span></div>
+    </section>
+  </main>
+  <script>
+    const cart=document.getElementById('cart');
+    const totalEl=document.querySelector('.total');
+    function recalc(){let t=0;document.querySelectorAll('.item').forEach(i=>{const p=parseFloat(i.querySelector('.price')?i.querySelector('.price').textContent:i.dataset.price)||0;const q=parseInt(i.querySelector('.quantity').textContent)||0;t+=p*q;});totalEl.textContent=t.toFixed(2)+' $';}
+    cart.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const it=btn.closest('.item');if(btn.classList.contains('plus')){const q=it.querySelector('.quantity');q.textContent=(parseInt(q.textContent)||0)+1;recalc();}else if(btn.classList.contains('minus')){const q=it.querySelector('.quantity');const v=(parseInt(q.textContent)||0)-1;q.textContent=v<0?0:v;recalc();}else if(btn.classList.contains('delete')){it.remove();recalc();}else if(btn.classList.contains('like')){btn.classList.toggle('liked');}});
+    recalc();
+  </script>
+</body>
+</html>
