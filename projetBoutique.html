@@ -8,8 +8,8 @@
   <style>
     /* ====== GENERAL ====== */
     body {
+      margin: 0;
       font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
     }
 
     a {
@@ -17,7 +17,7 @@
       color: white;
     }
 
-    /*----------HEADER*------------*/
+    /* ====== HEADER ====== */
     header {
       background-color: #333;
       color: white;
@@ -27,55 +27,23 @@
 
     nav ul {
       list-style: none;
-      margin: 10px ;
+      padding: 0;
+      margin: 10px 0 0 0;
       display: flex;
       justify-content: center;
-      /* pour mobile */
+      /* pour que le menu se replie sur mobile */
       flex-wrap: wrap; 
     }
 
     nav li {
-      margin: 10px;
+      margin: 0 10px;
     }
 
     nav li a:hover {
       color: #28a745;
     }
 
-    /*-------- HERO------ */
-    .hero {
-      background-color: #6C63FF;
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    .hero h2 {
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      margin-bottom: 25px;
-    }
-
-    .hero button {
-      padding: 10px 20px;
-      border: none;
-      background-color: #28a745;
-      color: white;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: background 0.3s;
-    }
-
-    .hero button:hover {
-      background-color: #1e7a33;
-    }
-
-    /*--------- SECTION PRODUITS--------*/
+    /*--------PRODUITS-----------*/
     .products {
       padding: 20px;
       display: grid;
@@ -90,11 +58,6 @@
       text-align: center;
       border-radius: 8px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
-    }
-
-    .product:hover {
-      transform: translateY(-5px);
     }
 
     .product img {
@@ -111,51 +74,23 @@
       color: white;
       cursor: pointer;
       border-radius: 5px;
-      transition: background 0.4s;
     }
 
-    .product button:hover {
-      background-color: #1e7a33;
-    }
-
-    /* --------- FOOTER---------- */
+    /* ----------FOOTER -----------*/
     footer {
-      background-color: #222;
-      color: #fff;
+      background-color: #333;
+      color: white;
       text-align: center;
-      padding: 30px 20px;
+      padding: 15px;
       margin-top: 20px;
-      border-top: 5px solid #28a745;
     }
 
-    footer p {
-      margin-bottom: 15px;
-      font-size: 0.95rem;
-    }
-
-    footer ul {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-     
-    }
-
-    footer ul li a {
-      color: #fff;
-      transition: color 0.3s ease;
-    }
-
-    footer ul li a:hover {
-      color: #28a745;
-      text-decoration: underline;
-    }
-
-    /*-------MEDIA QUERY MOBILE-------*/
+    /*-------- MEDIA QUERY MOBILE -- */
     @media (max-width: 600px) {
       nav ul {
         flex-direction: column;
       }
+
       nav li {
         margin: 5px 0;
       }
@@ -164,25 +99,19 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER / MENU -->
   <header>
     <h1>BoutiquedeKiza</h1>
     <nav>
       <ul>
         <li><a href="#home">Accueil</a></li>
         <li><a href="#products">Produits</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- HERO / BANNIÈRE -->
-  <section class="hero">
-    <h2>Bienvenue sur Boutique de Kiza !</h2>
-    <p>Découvrez nos produits exclusifs, avec style et qualité.</p>
-    <button>Acheter Maintenant</button>
-  </section>
 
-  <!-- SECTION PRODUITS -->
   <section id="products" class="products">
     <div class="product">
       <img src="image1.jpg" alt="Parfum">
@@ -190,7 +119,7 @@
       <p>Prix : 200 $</p>
       <button>Acheter</button>
     </div>
-    <div class="product">
+     <div class="product">
       <img src="image2.jpg" alt="Bague">
       <h3>Bague</h3>
       <p>Prix : 150 $</p>
@@ -211,15 +140,8 @@
   </section>
 
   <!-- FOOTER -->
-  <footer>   
-    <div>
-      <p>&copy; 2025 Boutique de Kiza. Tous droits réservés.</p>
-      <ul>
-        <li><a href=https://fr-ca.facebook.com>Facebook</a></li>
-        <li><a href=https://www.instagram.com>Instagram</a></li>
-        <li><a href=https://x.com>Twitter</a></li>
-      </ul>
-    </div>
+  <footer>
+    &copy; 2025 BoutiquedeKiza - Tous droits réservés
   </footer>
 
 </body>
