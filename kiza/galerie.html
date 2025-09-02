@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie de Produits</title>
+  <style>
+   
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .toggle-btn {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: #555;
+    }
+
+   
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    
+    body.dark {
+      background: #222;
+      color: #eee;
+    }
+
+    body.dark .card {
+      background: #333;
+      color: #eee;
+    }
+
+    body.dark .toggle-btn {
+      background: #eee;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Galerie de Produits</h1>
+    <button class="toggle-btn" onclick="toggleTheme()">🌙 Mode sombre</button>
+  </header>
+
+  <main class="gallery">
+    <div class="card">
+      <img src="Chaussures de sport.jpg" alt="Chaussures de sport">
+      <h3>Chaussures de sport</h3>
+      <p>Confortables et légères pour vos entraînements.</p>
+    </div>
+    <div class="card">
+      <img src="Montre élégante.jpg" alt="Montre élégante">
+      <h3>Montre élégante</h3>
+      <p>Style intemporel et moderne à la fois.</p>
+    </div>
+    <div class="card">
+      <img src="Sac à dos.jpg" alt="Sac à dos">
+      <h3>Sac à dos</h3>
+      <p>Pratique et robuste pour le quotidien.</p>
+    </div>
+    <div class="card">
+      <img src="Casque audio.jpg" alt="Casque audio">
+      <h3>Casque audio</h3>
+      <p>Un son immersif pour votre musique.</p>
+    </div>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      let btn = document.querySelector(".toggle-btn");
+      if (document.body.classList.contains("dark")) {
+        btn.textContent = "☀️ Mode clair";
+      } else {
+        btn.textContent = "🌙 Mode sombre";
+      }
+    }
+  </script>
+</body>
+</html>
